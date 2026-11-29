@@ -1,5 +1,13 @@
 # Davide Napolitano — Portfolio
 
+## Stato attuale: manutenzione
+
+Il sito pubblico mostra una pagina di manutenzione autonoma in `index.html`. Anche `404.html` mostra lo stesso avviso per i percorsi non esistenti. Il portfolio completo è conservato nella cronologia Git al commit `a84a362`. Non è pubblicata una pagina alternativa del portfolio.
+
+Per ripristinarlo, eseguire `git restore --source=a84a362 -- index.html`, rimuovere la pagina di manutenzione `404.html`, aggiornare questa nota, quindi creare un commit e fare push su `main`. Le risorse del portfolio e il dominio `CNAME` restano disponibili.
+
+Le istruzioni seguenti descrivono il portfolio prima della manutenzione.
+
 Portfolio statico di Davide Napolitano, studente di Ingegneria Informatica con l’obiettivo di lavorare nella cybersecurity. Pronto per GitHub Pages. HTML, CSS e JavaScript senza dipendenze di build, font remoti o servizi esterni.
 
 ## Sviluppo locale

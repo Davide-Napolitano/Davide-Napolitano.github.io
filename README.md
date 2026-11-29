@@ -1,6 +1,6 @@
 # Davide Napolitano — Portfolio
 
-Portfolio statico in italiano, pronto per GitHub Pages. HTML, CSS e JavaScript senza dipendenze di build, font remoti o servizi esterni.
+Portfolio statico di Davide Napolitano, studente di Ingegneria Informatica con l’obiettivo di lavorare nella cybersecurity. Pronto per GitHub Pages. HTML, CSS e JavaScript senza dipendenze di build, font remoti o servizi esterni.
 
 ## Sviluppo locale
 
@@ -18,12 +18,13 @@ curl --fail http://127.0.0.1:3000/
 
 ## Contenuti e interazioni
 
-- `index.html`: testi, sezioni e schede dei concept personali.
+- `index.html`: percorso universitario, interessi e demo didattiche.
 - `style.css`: layout responsive e animazioni.
 - `script.js`: dialoghi interattivi, controlli, navigazione e preferenza di movimento.
+- `cyber-lab.js`: simulazione di regole di rete, hash SHA-256 locale e filtri su log sintetici.
 - `orb.js`: globo 3D su Canvas, senza librerie.
 
-Le tre schede sono esperimenti dimostrativi, non lavori per clienti. I collegamenti di contatto puntano al profilo GitHub; non è presente un modulo che invia messaggi. Le animazioni rispettano `prefers-reduced-motion` e si possono mettere in pausa dal pulsante nell’intestazione.
+Le tre schede sono demo didattiche interattive, non esperienze professionali o laboratori universitari dichiarati come svolti. Network Scope simula quattro percorsi con policy esplicite; Hash Lab calcola SHA-256 via Web Crypto, con fallback locale per HTTP; Log Watch filtra sei eventi sintetici. Le demo non effettuano richieste di rete. Le aree di sicurezza sono presentate come direzioni da esplorare, senza attribuire certificazioni o competenze non confermate. I collegamenti di contatto puntano al profilo GitHub; non è presente un modulo che invia messaggi. Le animazioni rispettano `prefers-reduced-motion` e si possono mettere in pausa dal pulsante nell’intestazione.
 
 ## Pubblicazione
 

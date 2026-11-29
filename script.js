@@ -48,15 +48,6 @@
   document.getElementById('year').textContent = new Date().getFullYear();
   window.addEventListener('pagehide', () => clearInterval(clockTimer), { once: true });
 
-  document.querySelectorAll('.wave-bars').forEach(wave => {
-    for (let i = 0; i < 27; i++) {
-      const bar = document.createElement('i');
-      bar.style.setProperty('--height', `${20 + Math.abs(Math.sin(i * .43)) * 80}%`);
-      bar.style.setProperty('--delay', `${-i * .12}s`);
-      wave.appendChild(bar);
-    }
-  });
-
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     document.querySelectorAll('.magnetic').forEach(element => {
       element.addEventListener('pointermove', event => {
@@ -78,14 +69,14 @@
   }
 
   const projects = {
-    orbital: { title: 'Orbital', category: '01 / VISUAL DESIGN · MOTION', description: 'Un’esplorazione di profondità, luce e movimento. Una piccola identità visiva costruita attorno a un’idea: cambiare prospettiva può trasformare anche la forma più semplice.', label: 'Orbita' },
-    forma: { title: 'Forma', category: '02 / ART DIRECTION · INTERFACCE', description: 'Forme morbide, tipografia essenziale e colore. Un esercizio di direzione visiva per trovare equilibrio tra un linguaggio minimale e una personalità decisa.', label: 'Forma' },
-    frequenza: { title: 'Frequenza', category: '03 / INTERACTION · WEB EXPERIENCE', description: 'Un ritmo visivo da controllare con un gesto. Un esperimento sulle interazioni: cambia l’intensità e osserva come la stessa struttura può comunicare un’energia diversa.', label: 'Energia' }
+    network: { title: 'Network Scope', category: '01 / RETI · ACCESSI', description: 'Una rete semplificata e tre sistemi. Esplora le regole di accesso: ciò che il browser può raggiungere non coincide con ciò che può raggiungere l’API.' },
+    hash: { title: 'Hash Lab', category: '02 / CRITTOGRAFIA · INTEGRITÀ', description: 'Una piccola modifica al testo cambia la sua impronta digitale. Calcola un hash SHA-256 nel browser e osserva il risultato. Un hash non è una cifratura: non esiste una chiave per decifrarlo.' },
+    logs: { title: 'Log Watch', category: '03 / EVENTI · OSSERVAZIONE', description: 'Un insieme di accessi interamente simulati. Filtra gli eventi e osserva i tentativi falliti: sono indizi da interpretare, non la prova automatica di un attacco.' }
   };
   const dialog = document.getElementById('project-dialog');
-  const stage = document.getElementById('demo-stage');
-  const slider = document.getElementById('demo-slider');
+  const lab = document.getElementById('cyber-lab');
   let lastTrigger = null;
+  let cleanupLab = null;
   document.querySelectorAll('[data-project]').forEach(trigger => trigger.addEventListener('click', () => {
     const key = trigger.dataset.project;
     const project = projects[key];
@@ -93,34 +84,20 @@
     document.getElementById('dialog-title').textContent = project.title;
     document.getElementById('dialog-category').textContent = project.category;
     document.getElementById('dialog-description').textContent = project.description;
-    document.getElementById('demo-label').textContent = project.label;
-    stage.className = `demo-stage ${key}`;
-    stage.replaceChildren();
-    const count = key === 'orbital' ? 6 : key === 'forma' ? 3 : 30;
-    for (let i = 0; i < count; i++) {
-      const element = document.createElement('div');
-      element.className = key === 'orbital' ? 'demo-ring' : key === 'forma' ? 'demo-shape' : 'demo-bar';
-      element.style.setProperty('--i', i);
-      element.style.setProperty('--h', 15 + Math.abs(Math.sin(i * .47)) * 75);
-      stage.appendChild(element);
-    }
-    slider.value = '50';
-    updateDemo();
+    cleanupLab?.();
+    cleanupLab = window.CyberLab.mount(key, lab);
     dialog.showModal();
     document.body.classList.add('dialog-open');
     dialog.querySelector('.dialog-close').focus();
   }));
-  function updateDemo() {
-    stage.style.setProperty('--demo', slider.value);
-    document.getElementById('demo-value').value = `${slider.value}%`;
-  }
-  slider.addEventListener('input', updateDemo);
   dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
     const rect = dialog.getBoundingClientRect();
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
   });
   dialog.addEventListener('close', () => {
+    cleanupLab?.();
+    cleanupLab = null;
     document.body.classList.remove('dialog-open');
     lastTrigger?.focus({ preventScroll: true });
   });

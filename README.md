@@ -1,39 +1,45 @@
-# Davide Napolitano — Portfolio
+# Davide Napolitano — Personal Universe
 
-## Stato attuale: manutenzione
+Portfolio in italiano di uno studente di Ingegneria Informatica che vuole lavorare nella cybersecurity. La versione pubblica è nuovamente attiva, con scena WebGL 3D e animazioni durante lo scroll.
 
-Il sito pubblico mostra una pagina di manutenzione autonoma in `index.html`. Anche `404.html` mostra lo stesso avviso per i percorsi non esistenti. Il portfolio completo è conservato nella cronologia Git al commit `a84a362`. Non è pubblicata una pagina alternativa del portfolio.
+## Sviluppo
 
-Per ripristinarlo, eseguire `git restore --source=a84a362 -- index.html`, rimuovere la pagina di manutenzione `404.html`, aggiornare questa nota, quindi creare un commit e fare push su `main`. Le risorse del portfolio e il dominio `CNAME` restano disponibili.
-
-Le istruzioni seguenti descrivono il portfolio prima della manutenzione.
-
-Portfolio statico di Davide Napolitano, studente di Ingegneria Informatica con l’obiettivo di lavorare nella cybersecurity. Pronto per GitHub Pages. HTML, CSS e JavaScript senza dipendenze di build, font remoti o servizi esterni.
-
-## Sviluppo locale
-
-Dalla cartella del repository, con Python 3:
+Il sito è statico e non richiede build o installazione di pacchetti. Con Python 3, dalla cartella del repository:
 
 ```sh
 python3 -m http.server 3000 --bind 0.0.0.0
 ```
 
-Il server serve direttamente `index.html`. Non sono necessari installazione di pacchetti, variabili d’ambiente o credenziali applicative. Per verificare la risposta HTTP:
+Usare un server HTTP anche per lo sviluppo: `space-scene.js` carica moduli ES locali. La homepage si può verificare con `curl --fail http://127.0.0.1:3000/`.
+
+## File principali
+
+- `index.html`, `design.css`: contenuti e layout responsive.
+- `experience.js`: scroll, tappe del percorso, dialoghi, pause e interazioni.
+- `space-scene.js`: scultura orbitale Three.js, stelle, parallasse e trasformazioni durante lo scroll. Fallback CSS quando WebGL non è disponibile.
+- `cyber-lab.js`, `lab-ui.css`: demo locali di regole di rete, SHA-256 e lettura di log sintetici.
+- `vendor/`: Three.js 0.180.0 e font Space Grotesk 5.3.0 locali, con licenze. Nessun CDN, font remoto, analytics o servizio applicativo esterno.
+- `404.html`: pagina di errore con ritorno al portfolio.
+
+Le aree di sicurezza sono direzioni da esplorare. Non sono dichiarati ruoli professionali, certificazioni o competenze non confermate. Le demo sono didattiche: non effettuano scansioni o richieste di rete. SHA-256 ha un fallback locale per i contesti HTTP. I contatti aprono il profilo GitHub; nessun modulo invia messaggi.
+
+## Accessibilità e movimento
+
+La scena rispetta `prefers-reduced-motion` e il pulsante di pausa nell’intestazione. I contenuti sono leggibili anche senza JavaScript, con un’illustrazione CSS al posto di WebGL. I dialoghi ripristinano il focus dopo la chiusura. Su mobile la scena segue lo scorrimento sotto il testo; il percorso resta navigabile anche con animazioni ridotte.
+
+## Verifiche
 
 ```sh
-curl --fail http://127.0.0.1:3000/
+node --check experience.js
+node --check cyber-lab.js
+node --input-type=module --check < space-scene.js
+git diff --check
 ```
 
-## Contenuti e interazioni
-
-- `index.html`: percorso universitario, interessi e demo didattiche.
-- `style.css`: layout responsive e animazioni.
-- `script.js`: dialoghi interattivi, controlli, navigazione e preferenza di movimento.
-- `cyber-lab.js`: simulazione di regole di rete, hash SHA-256 locale e filtri su log sintetici.
-- `orb.js`: globo 3D su Canvas, senza librerie.
-
-Le tre schede sono demo didattiche interattive, non esperienze professionali o laboratori universitari dichiarati come svolti. Network Scope simula quattro percorsi con policy esplicite; Hash Lab calcola SHA-256 via Web Crypto, con fallback locale per HTTP; Log Watch filtra sei eventi sintetici. Le demo non effettuano richieste di rete. Le aree di sicurezza sono presentate come direzioni da esplorare, senza attribuire certificazioni o competenze non confermate. I collegamenti di contatto puntano al profilo GitHub; non è presente un modulo che invia messaggi. Le animazioni rispettano `prefers-reduced-motion` e si possono mettere in pausa dal pulsante nell’intestazione.
+Per le modifiche all’interfaccia, verificare desktop e mobile, assenza di overflow, caricamento delle risorse locali, disponibilità del fallback WebGL, tappe allo scroll, pausa/movimento ridotto e funzionamento dei tre laboratori. Per SHA-256 confrontare digest noti anche con Unicode e nel percorso di fallback.
 
 ## Pubblicazione
 
-In **Settings → Pages**, la sorgente prevista è **Deploy from a branch → main → / (root)**. Il file `CNAME` conserva il dominio `davide-napolitano.me`; `.nojekyll` permette di pubblicare i file statici direttamente. Ogni push su `main` viene pubblicato quando la distribuzione GitHub Pages termina. Le modifiche locali richiedono un nuovo commit e push per diventare pubbliche.
+GitHub Pages distribuisce `main`, cartella `/ (root)`. `.nojekyll` consente di servire i file direttamente; `CNAME` conserva `davide-napolitano.me`. Dopo ogni push attendere il completamento del deployment. Aggiornare i parametri di versione dei CSS/JS in HTML quando cambiano per evitare asset vecchi dalla cache.
+
+La precedente versione del portfolio è conservata in Git al commit `a84a362`; la pagina temporanea di manutenzione al commit `531475c`.
